@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer l'appli Prévention TMS</title>
+<meta name="theme-color" content="#8c52ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0eff2;color:#1b1a20;line-height:1.5;padding:24px 16px}
+main{max-width:480px;margin:0 auto;text-align:center}
+.logo{width:96px;border-radius:22px}h1{text-transform:uppercase;font-size:28px;margin:12px 0 4px}h1 b{color:#8c52ff}
+.card{background:#fff;border-radius:18px;padding:18px;margin-top:16px;text-align:left}
+.tabs{display:flex;gap:8px;margin-top:20px}.tabs button{flex:1;border:0;border-radius:12px;padding:13px;font:700 16px system-ui;background:#fff;color:#111}.tabs button[aria-pressed=true]{background:#111;color:#fff}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:#8c52ff;color:#fff;font:700 16px system-ui;padding:14px;text-align:center;text-decoration:none;cursor:pointer}
+.btn.g{background:#ece5ff;color:#6a2fe0;margin-top:16px}
+ol{list-style:none;counter-reset:n}li{counter-increment:n;position:relative;padding-left:42px;margin:14px 0;min-height:30px}
+li::before{content:counter(n);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:#8c52ff;color:#fff;font-weight:800;text-align:center;line-height:30px}
+.muted{color:#605d6b;font-size:14px}[hidden]{display:none!important}
+/* finition */
+body{background:#f8f7fb}h1{font-weight:300;text-transform:none;font-size:26px}h1 b{font-weight:600}b{font-weight:600}
+.card{border:1px solid #ebe8f2;border-radius:16px}.tabs button{font:500 15px system-ui;border:1px solid #ebe8f2;border-radius:999px}.tabs button[aria-pressed=true]{background:#f1ecff;color:#5b33c4;border-color:#d9cdfb}
+.btn{font-weight:500;font-size:15px;border-radius:999px;padding:12px}.btn.g{background:#fff;border:1px solid #d9cdfb}
+li::before{font-weight:500;background:#f1ecff;color:#5b33c4}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <h1><b>Prévention</b> TMS</h1>
+  <p>Vos 2 routines de 5 minutes, toujours sur votre téléphone. Gratuit, sans passer par un magasin d'applications.</p>
+  <p class="card" id="inapp" hidden><b>Attention :</b> vous êtes dans le navigateur d'une autre application. Ouvrez cette page dans Chrome (Android) ou Safari (iPhone) pour installer l'appli.</p>
+  <div class="tabs"><button id="bA" aria-pressed="true">Android</button><button id="bI" aria-pressed="false">iPhone</button></div>
+  <section class="card" id="android">
+    <button class="btn" id="install">⬇️ Télécharger l'appli</button>
+    <p class="muted" id="msg" style="margin-top:10px">Si rien ne se passe, suivez les étapes ci-dessous.</p>
+    <ol>
+      <li>Ouvrez cette page avec <b>Google Chrome</b>.</li>
+      <li>Touchez le menu <b>⋮</b> en haut à droite.</li>
+      <li>Choisissez <b>« Ajouter à l'écran d'accueil »</b> ou <b>« Installer l'application »</b>.</li>
+      <li>Validez avec <b>Installer</b> : l'icône violette TMS apparaît sur votre écran.</li>
+    </ol>
+  </section>
+  <section class="card" id="iphone" hidden>
+    <ol>
+      <li>Ouvrez cette page avec <b>Safari</b>.</li>
+      <li>Touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut), en bas de l'écran. Il peut se trouver dans le menu <b>⋯</b>.</li>
+      <li>Faites défiler et choisissez <b>« Sur l'écran d'accueil »</b>.</li>
+      <li>Touchez <b>Ajouter</b> : l'icône violette TMS apparaît sur votre écran.</li>
+    </ol>
+  </section>
+  <a class="btn g" href="app/">Ouvrir sans installer</a>
+  <p class="muted" style="margin-top:14px">Après une première ouverture, l'appli fonctionne aussi sans connexion (sauf les vidéos).</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)location.replace('app/');
+function pick(ios){$('iphone').hidden=!ios;$('android').hidden=ios;$('bI').setAttribute('aria-pressed',ios);$('bA').setAttribute('aria-pressed',!ios)}
+$('bA').onclick=()=>pick(false);$('bI').onclick=()=>pick(true);
+const ua=navigator.userAgent;pick(/iPhone|iPad|iPod/.test(ua));
+$('inapp').hidden=!/FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua);
+let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+$('install').onclick=async()=>{if(!prompt_){$('msg').textContent='Installation automatique indisponible : suivez les étapes ci-dessous (ou l\'appli est déjà installée).';return}prompt_.prompt();await prompt_.userChoice;prompt_=null};
+addEventListener('appinstalled',()=>$('msg').textContent='Appli installée ! Retrouvez-la sur votre écran d\'accueil.');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

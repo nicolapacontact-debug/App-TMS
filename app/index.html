@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prévention TMS</title>
+<meta name="apple-mobile-web-app-title" content="Prévention TMS">
+<meta name="claude:search" content="Application de routines de mouvement pour les personnes qui travaillent debout ou piétinent : échauffement avant le poste et pause assise de 5 minutes, avec mode guidé chronométré, exercices illustrés, rappels agenda et conseils contre les troubles musculosquelettiques.">
+<meta name="theme-color" content="#f8f7fb">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" href="../icons/favicon.png">
+<style>
+:root{--v:#8c52ff;--vd:#6a2fe0;--k:#111;--bg:#f0eff2;--c:#fff;--t:#1b1a20;--m:#605d6b;--s:#ece5ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 14px}
+h1{font-size:30px;line-height:1.05;text-transform:uppercase;font-weight:900}h1 b{color:var(--v);display:block}
+h2{font-size:20px;text-transform:uppercase;margin:4px 0 12px}
+h3{font-size:16px}p+p{margin-top:10px}ul{padding-left:18px}li{margin:6px 0}
+.page{display:none}.page.on{display:block}
+.card{background:var(--c);border-radius:18px;padding:16px;margin-bottom:12px}
+.bar{background:var(--k);color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--v);color:#fff;font:700 16px system-ui,sans-serif;padding:14px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.g{background:var(--s);color:var(--vd)}.btn+.btn{margin-top:8px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+.muted{color:var(--m);font-size:14px}
+.warn{background:#fff1ee;border-left:5px solid #d93025;border-radius:10px;padding:10px 12px;font-weight:700;margin-bottom:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}header img{width:84px}header h1{font-size:27px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:var(--c);border-radius:14px;padding:10px 6px;text-align:center}.stat b{display:block;font-size:24px;color:var(--v)}.stat span{font-size:12px;color:var(--m)}
+.routine{background:var(--v);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}.routine p{margin:4px 0 12px;font-size:14px}
+.routine .btn{background:#fff;color:var(--vd)}.routine .btn.g{background:transparent;color:#fff;border:2px solid #fff}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;border:0;border-radius:12px;padding:11px;font:700 14px system-ui;background:var(--c);color:var(--t)}.tabs button[aria-pressed=true]{background:var(--k);color:#fff}
+.ex img{width:100%;max-height:270px;object-fit:contain;display:block;margin-bottom:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--c);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0001;z-index:5}
+nav button{flex:1;border:0;background:none;font:600 12px system-ui;color:var(--m);padding:6px 0;border-radius:12px}nav button span{display:block;font-size:20px}nav button.on{color:var(--vd);background:var(--s)}
+#play{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;display:none}#play.on{display:block}
+#play main{text-align:center}
+#clock{font-size:64px;font-weight:900;color:var(--v);font-variant-numeric:tabular-nums;line-height:1.1}
+.gauge{height:10px;background:var(--s);border-radius:9px;overflow:hidden;margin:6px 0 12px}.gauge i{display:block;height:100%;background:var(--v);width:0}
+#sens{display:table;margin:0 auto 10px;padding:6px 16px;border-radius:99px;border:1px solid var(--v);color:var(--vd);font-weight:600}#sens[hidden]{display:none}#sens.go{background:var(--v);color:#fff;font-size:20px}
+#pimg{width:100%;height:34vh;object-fit:contain}
+.row{display:flex;gap:8px;margin-top:10px}.row .btn{margin:0}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:2px solid var(--s);font:16px system-ui;background:#fff;color:var(--t)}
+.days{display:flex;gap:5px}.days button{flex:1;border:0;border-radius:9px;padding:9px 0;background:var(--s);font:700 13px system-ui;color:var(--vd)}.days button[aria-pressed=true]{background:var(--v);color:#fff}
+.mh{font-weight:800;text-transform:capitalize;text-align:center;flex:1}.head{display:flex;align-items:center;margin-bottom:8px}.head button{border:0;background:var(--s);color:var(--vd);border-radius:9px;width:38px;height:34px;font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal small{font-weight:700;color:var(--m)}
+.cal>i,.cal>button{font:600 14px system-ui;font-style:normal;min-height:42px;border-radius:10px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;background:var(--bg);color:var(--t)}
+.cal .today{border-color:var(--k)}.cal .planned{background:var(--s);color:var(--vd)}.cal .fire{background:#fff0dc;color:var(--t)}
+.cal button[aria-pressed=true]{background:var(--v);color:#fff}.cal button:disabled{opacity:.3}
+.f1{font-size:10px}.f2{font-size:22px}
+#count{text-align:center;font-weight:800;margin-bottom:10px}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.tip img{width:70px;flex:none}
+.coach{width:110px;height:110px;object-fit:cover;object-position:top;border-radius:50%;background:var(--s);display:block;margin:0 auto 8px}
+#bravo:not([hidden]),#consigne:not([hidden]),#fin:not([hidden]){display:grid}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* finition : traits fins, titres légers, aplats discrets */
+:root{--bg:#f8f7fb;--t:#26232f;--m:#77738a;--s:#f1ecff;--l:#ebe8f2;--v:#7c4dee;--vd:#5b33c4}
+body{font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.55;font-size:15px}
+h1{font-size:23px!important;font-weight:300;text-transform:none;letter-spacing:-.01em;line-height:1.15}h1 b{font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px}
+h2{font-size:19px;font-weight:500;text-transform:none;letter-spacing:-.01em}h3{font-size:15px;font-weight:600}
+b,strong{font-weight:600}
+.card{border:1px solid var(--l);border-radius:16px;box-shadow:0 1px 3px #2a1a5e0a}
+.bar{background:none;color:var(--vd);padding:0 0 8px;border-radius:0;border-bottom:1px solid var(--l);font-size:11px;font-weight:600;letter-spacing:.12em;margin-bottom:12px}
+.btn{font:500 15px system-ui,sans-serif;border-radius:999px;padding:12px}
+.btn.g{background:#fff;color:var(--vd);border:1px solid #d9cdfb}
+.warn{background:#fff8f6;border:1px solid #f6d5cf;border-radius:12px;font-weight:500;font-size:14px}
+.stat{border:1px solid var(--l);border-radius:14px;padding:12px 6px}.stat b{font-size:22px;font-weight:300}.stat span{font-size:11px;line-height:1.35;display:block;margin-top:2px}
+.routine{background:#fff;color:var(--t);border:1px solid var(--l);border-left:3px solid var(--v);border-radius:16px;box-shadow:0 1px 3px #2a1a5e0a}.routine p{color:var(--m);font-size:13px}
+.routine .btn{background:var(--v);color:#fff;padding:10px;font-size:14px}
+.tabs button{font:500 14px system-ui;border:1px solid var(--l);border-radius:999px}.tabs button[aria-pressed=true]{background:var(--s);color:var(--vd);border-color:#d9cdfb}
+nav{box-shadow:none;border-top:1px solid var(--l)}nav button{font-weight:500;font-size:11px}nav button span{font-size:18px}nav button.on{background:none;color:var(--vd);font-weight:600}
+.mh{font-weight:500}.head button{background:none;border:1px solid var(--l);border-radius:50%;width:34px}
+.cal>i,.cal>button{background:none;border:1px solid transparent;font:400 13px system-ui;border-radius:12px;font-style:normal}
+#plan>button{border-color:var(--l)}
+.cal small{font-weight:500;font-size:11px}.cal .today{border-color:var(--v)}.cal .planned{background:var(--s)}.cal .fire{background:#fff5e8}.cal button[aria-pressed=true]{background:var(--v);border-color:var(--v)}
+#count{font-weight:500;font-size:14px}
+#clock{font-weight:200;font-size:68px;letter-spacing:-.02em}
+.gauge{height:4px}
+input,select{border:1px solid #ddd8ea;border-radius:12px;font-size:15px}
+label{font-weight:500;font-size:13px;color:var(--m)}
+.days button{font-weight:500}
+#gear{border:1px solid var(--l)!important;border-radius:50%!important;width:38px!important;height:38px!important;font-size:18px!important}
+#chips button{font-weight:500!important}
+/* accueil */
+#home header{margin-bottom:16px}#today{color:var(--m);font-size:13px;margin-top:2px}#today::first-letter{text-transform:uppercase}
+#todo,.go{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font-family:system-ui,sans-serif;color:var(--t);background:#fff;border:1px solid var(--l);border-radius:18px;padding:13px 14px;margin-bottom:10px;cursor:pointer;box-shadow:0 2px 10px #3b1f8a0a}
+#todo[hidden]{display:none}#todo{background:var(--s);border-color:#e0d5fd}
+#todo i,.go i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--s);display:grid;place-items:center;font-style:normal;font-size:21px}#todo i{background:#fff}
+#todo span,.go span{flex:1;min-width:0}#todo b,.go b{display:block;font-size:15px;font-weight:600}#todo small,.go small{display:block;font-size:12px;color:var(--m)}
+#todo em{font-style:normal;font-size:22px;color:var(--vd)}
+.go em{flex:none;width:34px;height:34px;border-radius:50%;background:var(--v);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;padding-left:2px}
+.go:active,#todo:active{transform:scale(.985)}
+#home .stats{grid-template-columns:1.15fr 1fr 1fr;gap:0;background:linear-gradient(135deg,#f3eeff,#fff 75%);border:1px solid #e6defc;border-radius:20px;padding:14px 4px;margin-bottom:20px}
+#home .stat{background:none;border:0;border-radius:0;padding:0 8px;box-shadow:none}#home .stat+.stat{border-left:1px solid #e6defc}
+#home .stat b{font-size:28px;line-height:1.15;color:var(--vd)}#home .streak b{color:#e8710a}
+h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin:18px 4px 8px}
+.why summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}.why summary::after{content:"+";color:var(--vd);font-weight:400;font-size:20px;line-height:1}.why[open] summary::after{content:"−"}.why[open] summary{margin-bottom:10px}
+/* illustrations détourées : les intervalles laissent voir le fond de l'appli */
+.ex.card{background:var(--bg)}
+</style>
+</head>
+<body>
+<main>
+<section class="page on" id="home">
+  <header><div><h1><b>App</b>Prévention TMS</h1><p id="today"></p></div><div style="display:flex;align-items:center;gap:8px"><img src="img/lnh.png" alt="Clinique La Nouvelle Héloïse"><button id="gear" aria-label="Paramètres" style="border:0;background:var(--c);border-radius:12px;width:44px;height:44px;font-size:22px;cursor:pointer">⚙️</button></div></header>
+  <div class="stats">
+    <div class="stat streak"><b id="sW">0</b><span>🔥 jours de travail d'affilée</span></div>
+    <div class="stat"><b id="sE">0</b><span>échauffements ce mois-ci</span></div>
+    <div class="stat"><b id="sP">0</b><span>pauses ce mois-ci</span></div>
+  </div>
+  <h4>Mes routines</h4>
+  <button class="go" data-play="e"><i>🤸</i><span><b>Échauffement articulaire</b><small>5 min · avant votre poste</small></span><em>▶</em></button>
+  <button class="go" data-play="p"><i>🪑</i><span><b>Pause mouvement assis</b><small>5 min · idéalement toutes les heures</small></span><em>▶</em></button>
+  <h4>Mon suivi</h4>
+  <div class="card"><div class="head"><button id="mPrev" aria-label="Mois précédent">‹</button><span class="mh" id="mName"></span><button id="mNext" aria-label="Mois suivant">›</button></div>
+    <p id="count" aria-live="polite"></p><div class="cal" id="cal"></div>
+    <p class="muted" style="margin-top:8px"><span style="font-size:10px">🔥</span> 1 routine · <span style="font-size:20px">🔥</span> les 2 routines · violet : jour de travail prévu</p></div>
+  <div class="card"><div class="bar">Mes bénéfices ressentis</div><div id="bens"></div></div>
+</section>
+
+<section class="page" id="params">
+  <h2>Paramètres</h2>
+  <div class="card"><div class="bar">Voix des séances</div>
+    <label style="display:flex;align-items:center;gap:12px;color:var(--t);font-size:15px;margin:0 0 4px"><input type="checkbox" id="parole" style="width:22px;height:22px;flex:none;accent-color:var(--v)">Lire les consignes à voix haute</label>
+    <p class="muted" style="margin-bottom:10px">Décochez pour couper la voix : les bips restent actifs.</p>
+    <div id="vbox" hidden><label for="vx">Voix</label><select id="vx"></select></div>
+    <p class="muted" id="vnone">La voix utilisée est celle de votre téléphone.</p>
+    <button class="btn" id="vtest" style="margin-top:10px">▶ Écouter la voix</button>
+    <p class="muted" id="vmsg" aria-live="polite" style="margin-top:8px"></p></div>
+  <button class="btn g" id="pback">Retour à l'accueil</button>
+</section>
+
+<section class="page" id="exos">
+  <h2>Les exercices</h2>
+  <div class="tabs"><button data-tab="e" aria-pressed="true">Échauffement</button><button data-tab="p" aria-pressed="false">Pause assise</button></div>
+  <div id="intro"></div>
+  <div id="video"></div>
+  <div id="list"></div>
+</section>
+
+<section class="page" id="rappels">
+  <h2>Mon mois</h2>
+  <div class="tabs"><button id="m0" aria-pressed="true"></button><button id="m1" aria-pressed="false"></button></div>
+  <div class="card"><div class="bar">1. Mes jours de travail</div><div class="cal" id="plan"></div><p class="muted" id="nb" style="margin-top:8px"></p></div>
+  <div class="card"><div class="bar">2. Mes créneaux</div>
+    <label for="t1">Routine 1 · Échauffement (avant le poste)</label><input type="time" id="t1" value="07:00">
+    <label>Routine 2 · Pauses mouvement assis</label><div id="pauses"></div><button class="btn g" id="addp" style="margin-top:8px">+ Ajouter une pause</button></div>
+  <div class="card"><div class="bar">3. Ajouter à mon agenda</div>
+    <button class="btn" id="ics">📅 Ajouter toutes mes dates</button>
+    <div id="andro"><p class="muted" style="margin-top:8px">Un fichier se télécharge : touchez « Ouvrir », choisissez votre agenda, puis « Tout ajouter ».</p>
+      <details style="margin-top:10px"><summary><b>Ça ne s'ouvre pas ? Ajouter date par date</b></summary><p class="muted">Touchez chaque bouton puis « Enregistrer » dans Google Agenda.</p><div id="one"></div></details></div>
+    <p class="muted" id="pmsg" aria-live="polite" style="margin-top:10px">Si vous changez vos jours, supprimez d'abord les anciens rappels dans votre agenda pour éviter les doublons.</p>
+  </div>
+</section>
+
+<section class="page" id="plus">
+  <h2>Conseils</h2>
+  <details class="card why"><summary>Pourquoi bouger ?</summary>
+    <p>Travailler debout est un véritable sport de haut niveau. Piétiner, rester immobile, se pencher, porter des charges, répéter les mêmes gestes… sollicitent intensément vos articulations et vos muscles.</p>
+    <p>Les douleurs accumulées pendant votre journée de travail ne s'arrêtent pas à la fin de votre journée : elles s'invitent chez vous, gâchent votre repos et s'aggravent avec le temps. Attendre d'être bloqué ou d'avoir une blessure chronique pour réagir est une erreur.</p>
+    <p>Pour stopper les troubles musculosquelettiques (TMS) avant qu'ils ne deviennent chroniques, une seule solution : <strong>préparer votre corps avant l'effort et relâcher les tensions en cours de journée.</strong></p>
+  </details>
+  <div class="card"><p>Éliminer les TMS ne se résume pas à vos 10 minutes de routine. C'est une stratégie de micro-changements tout au long de la journée.</p></div>
+  <div class="card"><div class="bar">Protéger son dos</div><div class="tip"><img src="img/tip-dos.png" alt=""><p>Lors de la flexion du buste vers l'avant, posez une main sur un support stable (meuble, sur votre propre jambe). Ce « troisième appui » décharge immédiatement une grande partie du poids du tronc qui pèse habituellement sur les vertèbres lombaires.</p></div></div>
+  <div class="card"><div class="bar">Protéger ses mains</div><div class="tip"><img src="img/tip-mains.png" alt=""><p>Pour éviter l'épuisement des muscles fléchisseurs des doigts, alternez régulièrement la main qui travaille le plus avec vos outils (inverser main gauche / main droite) et variez les prises pour répartir les contraintes sur l'ensemble du membre supérieur.</p></div></div>
+  <div class="card"><div class="bar">Créer l'habitude</div><p>Le plus dur n'est pas de faire l'exercice, c'est d'y penser. Liez le mouvement à un automatisme pro. Exemple : « Dès que j'arrive à mon poste, je fais mes exercices d'échauffement. »</p></div>
+  <div class="card"><div class="bar">Pour aller plus loin</div>
+    <p>Vos routines sont un très bon début. Pour réduire davantage les douleurs et les risques, ajoutez du <strong>renforcement musculaire</strong> en dehors du travail, idéalement 2 fois par semaine : des muscles plus forts vous donnent une marge de sécurité face aux efforts du quotidien.</p>
+    <p>Trop fatigué pour vous y mettre ? Cela peut surprendre, mais <strong>bouger régulièrement redonne de l'énergie</strong>. Commencez petit, par 10 à 15 minutes, et augmentez peu à peu.</p>
+    <p class="muted">Si une douleur est forte ou persiste, demandez l'avis d'un médecin.</p></div>
+  <div class="card" style="text-align:center"><img class="coach" src="img/coach.png" alt="Héry Nicolas">
+    <h3>Héry Nicolas</h3><p class="muted">Éducateur APA</p><p>Pour faire un retour sur l'utilisation de l'application, contactez-moi.</p>
+    <p><a class="btn" href="mailto:apa.nouvelleheloise@emeis.com">✉️ Écrire un e-mail</a><a class="btn g" href="tel:0139360100">📞 01 39 36 01 00</a></p>
+    <p class="muted">apa.nouvelleheloise@emeis.com<br>10 rue de l'Ermitage, 95160 Montmorency</p>
+    <img src="img/emeis.png" alt="emeis" style="width:90px;margin-top:10px">
+  </div>
+  <p class="muted" style="text-align:center">Document rédigé et conçu par HERY Nicolas EAPA. Toute modification de ce livret est déconseillée sans l'accord de son auteur, afin de préserver la cohérence du contenu et le respect de la conception initiale.</p>
+</section>
+</main>
+
+<nav aria-label="Menu">
+  <button class="on" data-go="home"><span>🏠</span>Accueil</button>
+  <button data-go="exos"><span>🤸</span>Exercices</button>
+  <button data-go="rappels"><span>🗓️</span>Mon mois</button>
+  <button data-go="plus"><span>💡</span>Conseils</button>
+</nav>
+
+<div id="play" role="dialog" aria-modal="true" aria-label="Séance guidée"><main>
+  <div id="run">
+    <div style="display:flex;justify-content:flex-end"><button id="snd" style="width:40px;height:40px;border-radius:50%;border:1px solid var(--l);background:#fff;font-size:18px;cursor:pointer"></button></div>
+    <p class="muted" id="pstep"></p><div class="gauge"><i id="pg"></i></div>
+    <h2 id="pname"></h2><div class="warn" role="note">⚠️ Pas de douleur durant les exercices</div><img id="pimg" alt=""><div id="clock"></div><div id="sens" role="status" hidden></div>
+    <div class="card" id="ptext" style="text-align:left"></div>
+    <div class="row"><button class="btn g" id="prev">◀ Avant</button><button class="btn" id="pause">Pause</button><button class="btn g" id="next">Suivant ▶</button></div>
+    <p><button class="btn g" id="quit" style="margin-top:8px">Quitter</button></p>
+  </div>
+  <div id="done" hidden><div style="font-size:80px;margin-top:12vh">🎉</div><h2>Bravo, routine terminée !</h2><p id="dmsg"></p><div class="card" style="margin-top:16px;text-align:left"><h3>Quels bénéfices ressentez-vous ?</h3>
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
+    <label for="note">Avec vos mots (facultatif)</label><input id="note" maxlength="200" placeholder="Ex. : mon dos est plus léger"></div><p style="margin-top:20px"><button class="btn" id="back">Retour à l'accueil</button></p></div>
+</main></div>
+
+<div id="consigne" hidden role="alertdialog" aria-modal="true" aria-labelledby="ctitle" style="position:fixed;inset:0;z-index:20;background:#0009;padding:20px;align-content:center;text-align:center;overflow:auto">
+  <div class="card" style="max-width:360px;margin:0 auto"><div style="font-size:56px">⚠️</div><h2 id="ctitle">Avant de commencer</h2>
+  <p>Réalisez les mouvements <b>avec contrôle</b> et <b>sans douleur</b>.</p>
+  <p>Si une zone est tendue ou douloureuse, réduisez l'amplitude pour ne pas réveiller la douleur.</p>
+  <p><b>Toujours l'amplitude maximale, mais sans douleur.</b></p>
+  <p style="border-top:1px solid var(--l);padding-top:10px;margin-top:10px">💬 <b>Petit mot de votre coach :</b> si vous avez une douleur à une articulation, ou si un exercice vous rend un peu réticent ou réticente, venez me voir : nous l'adapterons. L'objectif n'est pas de vous faire mal.</p>
+  <button class="btn" id="cok" style="margin-top:14px">J'ai compris, commencer</button><button class="btn g" id="cno">Retour</button></div></div>
+<div id="fin" hidden role="alertdialog" aria-modal="true" aria-labelledby="ftitle" style="position:fixed;inset:0;z-index:20;background:#0009;padding:20px;align-content:center;text-align:center">
+  <div class="card" style="max-width:360px;margin:0 auto"><div style="font-size:56px">🗓️</div><h2 id="ftitle"></h2>
+  <p>La fin du mois approche : planifiez dès maintenant vos prochaines séances.</p>
+  <button class="btn" id="fok" style="margin-top:14px">Planifier mes séances</button><button class="btn g" id="fno">Plus tard</button></div></div>
+<div id="bravo" hidden role="alertdialog" aria-modal="true" aria-labelledby="btitle" style="position:fixed;inset:0;z-index:20;background:#0009;padding:20px;align-content:center;text-align:center">
+  <div class="card" style="max-width:360px;margin:0 auto"><div style="font-size:72px">🔥🏆</div><h2 id="btitle"></h2><p id="bmsg"></p><button class="btn" id="bok" style="margin-top:14px">Merci !</button></div></div>
+
+<script>
+// Liens YouTube des vidéos (à remplir), ex. 'https://youtu.be/XXXXXXXXXXX'
+const VIDEOS={e:'',p:'https://youtu.be/trcO82Lgm1U'};
+const R={
+e:{name:'Échauffement',base:37.5,intro:'<p>Avant de prendre votre poste, bougez pour préparer votre corps à l\'effort.</p><ul><li><b>Débloquer</b> : lubrifie les articulations et élimine les raideurs.</li><li><b>Activer</b> : réveille les muscles du corps pour répartir l\'effort.</li><li><b>Protéger</b> : prépare le cou, le dos et les poignets à l\'action.</li></ul>',ex:[
+['stepper','Stepper','Montez alternativement sur la pointe d\'un pied tout en gardant l\'autre au sol. Le mouvement doit être fluide et contrôlé.'],
+['epaules','Rotation d\'épaules','Réalisez des rotations d\'épaules amples et lentes, d\'abord vers l\'arrière. À la moitié du temps, changez de sens.',1,['Premier sens','Changez de sens']],
+['coudes','Flexion / extension des coudes','Mobilisez vos coudes dans 4 directions (devant, sur les côtés, vers le haut, vers le bas). Fléchissez et tendez les coudes.'],
+['bassin','Rotation du bassin','Placez vos pieds un peu plus larges que les hanches. Effectuez des cercles lents en passant par 4 points (gauche, avant, droite, arrière), en réduisant l\'amplitude sur les zones sensibles. À la moitié du temps, changez de sens.',1,['Premier sens','Changez de sens']],
+['poignets','Rotation des poignets','Tournez vos poignets de façon circulaire, soit les mains libres, soit les mains jointes, doigts croisés. À la moitié du temps, changez de sens.',1,['Premier sens','Changez de sens']],
+['doigts','Ouverture des doigts','Ouvrez vos mains au maximum en écartant les doigts, puis serrez fermement les poings. D\'abord lentement, puis de plus en plus vite et de façon explosive.',20/37.5],
+['egouttage','Secouer les doigts','Relâchez vos mains et secouez souplement les doigts dans l\'air, comme pour les égoutter, sans contracter les muscles.',15/37.5],
+['wy','Élévation W to Y','Coudes fléchis, poitrine ouverte, paumes vers l\'avant (position « W »). Levez lentement les bras en diagonale vers le haut pour former un « Y » au-dessus de la tête, puis redescendez en resserrant les omoplates.'],
+['squat','Demi-squat','Placez vos pieds à la largeur des épaules. Fléchissez les genoux en envoyant les hanches vers l\'arrière comme pour vous asseoir, buste droit. Descendez en demi-amplitude avec contrôle, puis remontez en contractant les fessiers.']]},
+p:{name:'Pause assise',base:30,intro:'<p>Idéalement toutes les heures, asseyez-vous. Quelques minutes suffisent pour relâcher les tensions :</p><ul><li><b>Étirer</b> : relâcher les muscles sollicités.</li><li><b>Drainer</b> : relancer la circulation après un long piétinement.</li><li><b>Libérer</b> : réduire les raideurs articulaires accumulées.</li></ul>',ex:[
+['trapezes','Étirement des trapèzes','Inclinez lentement la tête sur le côté en rapprochant l\'oreille de l\'épaule (niveau 1). Posez la main du côté de l\'inclinaison sur le sommet de la tête, sans tirer (niveau 2). Respirez profondément, À la moitié du temps, changez de côté.',2,['Premier côté','Changez de côté']],
+['enroul-epaules','Enroulements d\'épaules arrière','Faites 5 rotations vers l\'arrière : montez les épaules vers les oreilles, puis faites-les rouler vers l\'arrière et le bas, en dessinant de grands cercles.',.5],
+['etir-poignet','Étirement doigts et poignet','Tendez un bras devant vous à hauteur d\'épaule, le coude verrouillé, paume vers l\'avant et doigts pointés vers le bas. Saisissez le bout des doigts avec l\'autre main et ramenez-les délicatement vers votre buste jusqu\'à sentir l\'étirement sous l\'avant-bras et dans la paume. À la moitié du temps, changez de main.',5/3,['Première main','Changez de main']],
+['secoue','Secouer les poignets','Secouez souplement les mains et les doigts dans l\'air, sans contracter les muscles.',.5],
+['thoracique','Ouverture thoracique','Saisissez les montants ou l\'arrière de l\'assise (option 1) ou croisez directement les doigts derrière le dos (option 2). Ouvrez la cage thoracique en tirant les épaules vers l\'arrière.'],
+['dos','Enroulement du dos vers l\'avant','Posez vos mains à plat sur les genoux. Relâchez le haut du corps vers l\'avant en arrondissant la colonne. Laissez tomber la tête, le menton vers la poitrine et les épaules relâchées.'],
+['catcow','Cat-cow','Suivez le rythme de votre souffle. À l\'inspiration, tirez les coudes en arrière, resserrez les omoplates et ouvrez la poitrine en cherchant une légère extension. À l\'expiration, projetez les poings ou les bras vers l\'avant, arrondissez le dos et rentrez la tête.'],
+['twist','Twist du buste','Grandissez-vous. Faites pivoter les épaules et le regard vers l\'arrière en prenant appui d\'une main sur le dossier ou l\'assise de la chaise.'],
+['fessier','Étirement fessier','Posez une cheville sur le genou opposé en ouvrant le genou sur le côté (si c\'est trop dur, allongez la jambe d\'appui et posez la cheville sur le tibia). Gardez le dos droit, grandissez-vous, puis penchez légèrement le buste vers l\'avant.'],
+['flexion','Flexion du buste vers l\'avant','Écartez les pieds. Posez d\'abord les avant-bras sur les genoux avec la tête relâchée (option douce), ou plongez complètement vers l\'avant en laissant pendre les bras et la tête entre les cuisses. Pour vous redresser sans forcer sur les lombaires, poussez sur les cuisses avec les mains et déroulez la colonne très lentement.']]}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let log=[];try{log=JSON.parse(localStorage.getItem('esg-log'))||[]}catch(e){}
+const day=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function stats(){const t=day(new Date()),mois=t.slice(0,t.lastIndexOf('-')+1),l=log.filter(x=>x.d.startsWith(mois));
+ $('#sW').textContent=serie();$('#sE').textContent=l.filter(x=>x.r=='e').length;$('#sP').textContent=l.filter(x=>x.r=='p').length;cal()}
+function go(id){$$('.page').forEach(p=>p.classList.toggle('on',p.id==id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go==id));scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function yid(u){const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m&&m[1]}
+function tab(k){$$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab==k));
+ $('#intro').innerHTML='<div class="card">'+R[k].intro+'<p><button class="btn">▶ Séance guidée (5 min)</button></p></div>';
+ $('#intro button').onclick=()=>demarrer(k);
+ const v=yid(VIDEOS[k]);$('#video').innerHTML='<div class="card"><div class="bar">La routine en vidéo</div>'+(v?'<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+v+'?playsinline=1&rel=0" title="Vidéo de la routine"></iframe>':'<p class="muted">Vidéo bientôt disponible.</p>')+'</div>';
+ $('#list').innerHTML=R[k].ex.map((e,i)=>`<article class="card ex"><img src="img/${e[0]}.webp" alt="${e[1]}" loading="lazy"><h3>${i+1}. ${e[1]}</h3><p>${e[2]}</p></article>`).join('')}
+$$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+/* séance guidée : 5 minutes réparties entre les exercices */
+let k,i,left,end,timer,paused,ac,lock,beeped;
+let son=true,parole=true,essai=false;try{son=localStorage.getItem('esg-son')!=='0';parole=localStorage.getItem('esg-parole')!=='0'}catch(e){}
+const synth=window.speechSynthesis;
+function hush(){clearTimeout(attente);clearTimeout(veille);if(synth&&(synth.speaking||synth.pending))synth.cancel()}
+/* l'essai dans les paramètres parle même si le son des séances est coupé */
+function test(){essai=true;say('Bonjour, voici la voix qui vous accompagnera pendant vos exercices.');essai=false}
+/* voix françaises, les plus naturelles d'abord ; le choix de la personne passe devant */
+let choix='';try{choix=localStorage.getItem('esg-voix')||''}catch(e){}
+function note(v){const n=(v.name+' '+v.voiceURI).toLowerCase();let p=0;
+ if(/natural|neural|premium/.test(n))p+=50;if(/enhanced|am[ée]lior|siri/.test(n))p+=40;if(/google fran/.test(n))p+=200;else if(/google/.test(n))p+=20;
+ if(/audrey|am[ée]lie|marie|thomas|aurélie|denise|henri/.test(n))p+=10;
+ if(/eloquence|espeak|compact|eddy|flo\b|grand|reed|rocko|sandy|shelley|jacques/.test(n))p-=60;
+ if(/fr[-_]fr/i.test(v.lang))p+=5;return p}
+function voix(){if(!synth)return[];const l=synth.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>note(b)-note(a));
+ const i=l.findIndex(v=>v.voiceURI==choix);if(i>0)l.unshift(...l.splice(i,1));return l}
+function menuVoix(){const l=voix(),m=$('#vx');$('#vbox').hidden=l.length<2;$('#vnone').hidden=l.length>1;m.innerHTML='';l.forEach(v=>m.add(new Option(v.name+' ('+v.lang+')',v.voiceURI)))}
+/* Téléphones et tablettes : pas d'annulation inutile juste avant de parler, langue « fr-FR » standard,
+   et nouvel essai avec la voix par défaut de l'appareil si la voix choisie reste muette. */
+let attente,veille,sansVoix=false,enCours=[];
+function voixMuette(t){if(!sansVoix){sansVoix=true;say(t)}else $('#vmsg').textContent='La voix ne démarre pas sur cet appareil. Montez le volume, désactivez le mode silencieux et ouvrez l\'appli dans Chrome ou Safari.'}
+function parler(t){const v=voix()[0];synth.resume();
+ enCours=t.match(/[^.!?]+[.!?]*/g).map(x=>x.trim()).filter(Boolean).map(x=>{const u=new SpeechSynthesisUtterance(x);u.lang='fr-FR';if(v&&!sansVoix)u.voice=v;u.rate=.95;return u});
+ if(!enCours.length)return;
+ const u=enCours[0];u.onstart=()=>{clearTimeout(veille);$('#vmsg').textContent=''};
+ u.onerror=e=>{if(e.error!='interrupted'&&e.error!='canceled'){clearTimeout(veille);hush();voixMuette(t)}};
+ veille=setTimeout(()=>{hush();voixMuette(t)},3000);
+ enCours.forEach(x=>synth.speak(x))}
+function say(t){if(!synth){$('#vmsg').textContent='Ce navigateur ne sait pas lire à voix haute. Ouvrez l\'appli dans Chrome (Android) ou Safari (iPhone, iPad).';return}
+ const occupe=synth.speaking||synth.pending;hush();if(!essai&&(!son||!parole))return;
+ if(occupe)attente=setTimeout(()=>parler(t),250);else parler(t)}
+/* la consigne « à la moitié du temps » reste écrite mais n'est pas lue : elle est annoncée à mi-temps */
+const read=()=>say(R[k].ex[i][1]+'. '+R[k].ex[i][2].replace(/\s*À la moitié du temps[^.]*\./,''));
+function sndLabel(){const b=$('#snd'),t=son?'Couper le son':'Activer le son';b.textContent=son?'🔊':'🔇';b.setAttribute('aria-label',t);b.title=t}
+function beep(f=880){if(!son)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}}
+/* durée = poids de l'exercice (1 par défaut) × durée de base de la routine */
+const cumul=n=>R[k].ex.slice(0,n).reduce((s,e)=>s+(e[3]||1),0);
+const dur=n=>Math.round(cumul(n+1)*R[k].base)-Math.round(cumul(n)*R[k].base);
+let sens=0;
+function sensLabel(){$('#sens').hidden=!sens;if(sens)$('#sens').textContent=sens==1?R[k].ex[i][4][0]:'🔄 '+R[k].ex[i][4][1];$('#sens').classList.toggle('go',sens==2)}
+function show(){const e=R[k].ex[i];$('#pstep').textContent=R[k].name+' · exercice '+(i+1)+' sur '+R[k].ex.length;$('#pg').style.width=i/R[k].ex.length*100+'%';
+ $('#pname').textContent=e[1];$('#pimg').src='img/'+e[0]+'.webp';$('#pimg').alt=e[1];$('#ptext').textContent=e[2];left=dur(i)*1000;end=Date.now()+left;beeped=4;sens=e[4]?1:0;sensLabel();draw();if(paused)hush();else read()}
+function draw(){const s=Math.ceil(left/1000);$('#clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tick(){if(paused)return;left=Math.max(0,end-Date.now());const s=Math.ceil(left/1000);if(s>0&&s<=3&&s<beeped){beeped=s;beep()}draw();if(sens==1&&left&&left<=dur(i)*500){sens=2;sensLabel();beep(1100);setTimeout(()=>beep(1100),250);say(R[k].ex[i][4][1]+'.')}if(!left){beep(1320);move(1,true)}}
+function move(d,auto){if(i+d>=R[k].ex.length)return finish();i=Math.max(0,i+d);show()}
+async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function start(n){resetBen();k=n;i=0;paused=false;$('#pause').textContent='Pause';try{ac=ac||new AudioContext();ac.resume()}catch(e){}wake();
+ $('#run').hidden=false;$('#done').hidden=true;$('#play').classList.add('on');$('#play').scrollTop=0;show();clearInterval(timer);timer=setInterval(tick,200)}
+function stop(){hush();clearInterval(timer);try{lock&&lock.release()}catch(e){}}
+/* félicitations tous les 3 jours de travail d'affilée : 3, 6, 9… */
+const BRAVOS=['Belle régularité, votre corps vous remercie.','Le mouvement devient un réflexe. Continuez !','Superbe ! Vous prenez soin de vous dans la durée.'];
+function bravo(n){const m=BRAVOS[Math.min(n/3,3)-1],t=n+' jours de travail d\'affilée\u00a0!';$('#btitle').textContent=t;$('#bmsg').textContent=m;$('#bravo').hidden=false;$('#bok').focus();say('Bravo ! '+t+' '+m)}
+function finish(){stop();const avant=serie();log.push({d:day(new Date()),r:k});log=log.slice(-5000);try{localStorage.setItem('esg-log',JSON.stringify(log))}catch(e){}stats();
+ const n=serie();$('#run').hidden=true;$('#done').hidden=false;$('#dmsg').textContent=k=='e'?'Votre corps est prêt pour la journée.':'Tensions relâchées. Prochaine pause dans une heure si possible.';
+ if(n>avant&&n%3==0)bravo(n)}
+/* consignes de sécurité : affichées avant la toute première séance */
+let attendue;
+function demarrer(n){let vu=false;try{vu=localStorage.getItem('esg-consigne2')==='1'}catch(e){}
+ if(vu)return start(n);attendue=n;$('#consigne').hidden=false;$('#cok').focus()}
+$('#cok').onclick=()=>{try{localStorage.setItem('esg-consigne2','1')}catch(e){}$('#consigne').hidden=true;start(attendue)};
+$('#cno').onclick=()=>{$('#consigne').hidden=true};
+$$('[data-play]').forEach(b=>b.onclick=()=>demarrer(b.dataset.play));
+$('#pause').onclick=()=>{paused=!paused;if(paused)left=end-Date.now();else end=Date.now()+left;$('#pause').textContent=paused?'Reprendre':'Pause';if(paused)hush();else read()};
+$('#snd').onclick=()=>{son=!son;try{localStorage.setItem('esg-son',son?'1':'0')}catch(e){}sndLabel();if(son&&!paused)read();else hush()};sndLabel();
+menuVoix();if(synth)synth.onvoiceschanged=menuVoix;
+$('#vx').onchange=e=>{choix=e.target.value;sansVoix=false;try{localStorage.setItem('esg-voix',choix)}catch(x){}try{}catch(x){}test()};
+$('#vtest').onclick=()=>test();
+$('#parole').checked=parole;$('#parole').onchange=e=>{parole=e.target.checked;try{localStorage.setItem('esg-parole',parole?'1':'0')}catch(x){}
+ if(!parole){hush();son=true;try{localStorage.setItem('esg-son','1')}catch(x){}sndLabel()}};$('#gear').onclick=()=>{menuVoix();go('params')};$('#pback').onclick=()=>{hush();go('home')};
+function nav(d){paused=false;$('#pause').textContent='Pause';move(d)}
+$('#next').onclick=()=>nav(1);$('#prev').onclick=()=>nav(-1);
+$('#bok').onclick=()=>{hush();$('#bravo').hidden=true};
+$('#quit').onclick=$('#back').onclick=()=>{saveBen();stop();$('#play').classList.remove('on')};
+addEventListener('pagehide',()=>saveBen());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#play').classList.contains('on'))wake()});
+/* bénéfices ressentis, gardés sur le téléphone */
+const CHIPS=['Moins de raideurs','Moins de douleurs','Détente','Plus d\'énergie','Jambes plus légères','Corps échauffé'];
+let bens=[];try{bens=JSON.parse(localStorage.getItem('esg-benefices'))||[]}catch(e){}
+function garder(){try{localStorage.setItem('esg-benefices',JSON.stringify(bens))}catch(e){}showBens()}
+function resetBen(){$('#note').value='';$$('#chips button').forEach(b=>{b.setAttribute('aria-pressed','false');b.style.cssText=chipCss(false)})}
+const chipCss=on=>`border:0;border-radius:20px;padding:9px 13px;font:600 14px system-ui;background:var(${on?'--v':'--s'});color:${on?'#fff':'var(--vd)'}`;
+CHIPS.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed','false');b.style.cssText=chipCss(false);
+ b.onclick=()=>{const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);b.style.cssText=chipCss(on)};$('#chips').append(b)});
+/* enregistre la saisie de l'écran de fin, s'il y en a une */
+function saveBen(){if($('#done').hidden)return;const c=$$('#chips [aria-pressed=true]').map(b=>b.textContent),t=$('#note').value.trim();
+ if(c.length||t){bens.push({d:Date.now(),c,t});bens=bens.slice(-300);garder()}resetBen()}
+function showBens(){const box=$('#bens');box.innerHTML='';
+ const add=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;box.append(e);return e};
+ if(!bens.length){add('p','Après une routine, notez ce que vous ressentez : vous le retrouverez ici.','muted');return}
+ const n={};bens.forEach(x=>x.c.forEach(c=>n[c]=(n[c]||0)+1));
+ Object.entries(n).sort((a,b)=>b[1]-a[1]).forEach(([c,k])=>add('span',c+' × '+k).style.cssText='display:inline-block;background:var(--s);color:var(--vd);border-radius:20px;padding:5px 11px;margin:0 6px 6px 0;font-weight:700;font-size:14px');
+ bens.filter(x=>x.t).slice(-3).reverse().forEach(x=>{const r=add('div','');r.style.cssText='display:flex;gap:8px;align-items:flex-start;margin-top:8px';
+  const t=document.createElement('p');t.style.cssText='flex:1;margin:0';t.textContent=new Date(x.d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+x.t;
+  const b=document.createElement('button');b.textContent='✕';b.setAttribute('aria-label','Effacer cette note');b.style.cssText='border:0;background:none;color:var(--m);font-size:16px;padding:2px 6px';
+  b.onclick=()=>{x.t='';if(!x.c.length)bens.splice(bens.indexOf(x),1);garder()};r.append(t,b)})}
+showBens();
+$('#today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+
+/* calendrier et planning du mois */
+/* série : jours de travail d'affilée avec une routine. Un jour de repos (non choisi dans le planning) ne la coupe pas ;
+   sans planning, chaque jour compte comme un jour de travail. Aujourd'hui ne la coupe pas tant qu'il n'est pas fini. */
+function serie(){const done=new Set(log.map(x=>x.d)),d=new Date();d.setHours(12,0,0,0);let n=0;
+ for(let i=0;i<400;i++,d.setDate(d.getDate()-1)){const pl=plans[d.getFullYear()+'-'+(d.getMonth()+1)]?.days,
+  repos=pl?.length&&d.getDate()>Math.min(...pl)&&!pl.includes(d.getDate());
+  if(repos)continue;if(done.has(day(d)))n++;else if(i)break}
+ return n}
+let plans={};try{plans=JSON.parse(localStorage.getItem('esg-plan'))||{}}catch(e){}
+const now=new Date(),first=n=>new Date(now.getFullYear(),now.getMonth()+n,1),key=m=>m.getFullYear()+'-'+(m.getMonth()+1),
+ mname=m=>m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),len=m=>new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),
+ blanks=m=>['L','M','M','J','V','S','D'].map(j=>'<small>'+j+'</small>').join('')+'<span></span>'.repeat((m.getDay()+6)%7);
+let shown=0,pm=0,sel=new Set(),pauses=['11:00'];
+function drawPauses(){$('#pauses').innerHTML=pauses.map((t,i)=>`<div class="row" style="margin-top:6px"><input type="time" value="${t}" aria-label="Heure de la pause ${i+1}">${pauses.length>1?`<button class="btn g" style="width:52px;margin:0" aria-label="Supprimer la pause ${i+1}">✕</button>`:''}</div>`).join('');
+ $$('#pauses input').forEach((e,i)=>e.oninput=()=>{pauses[i]=e.value;upd()});
+ $$('#pauses button').forEach((e,i)=>e.onclick=()=>{pauses.splice(i,1);drawPauses();upd()});$('#addp').hidden=pauses.length>=8}
+function cal(){const m=first(shown),pl=plans[key(m)]?.days||[],done=new Set(log.map(x=>x.d));let h=blanks(m),n=0;
+ for(let d=1;d<=len(m);d++){const k=key(m)+'-'+d,f=done.has(k),deux=f&&['e','p'].every(r=>log.some(x=>x.d==k&&x.r==r));if(f)n++;
+  h+=`<i class="${f?'fire':pl.includes(d)?'planned':''}${k==day(now)?' today':''}" ${f?`aria-label="${d} : ${deux?'les 2 routines faites':'1 routine faite'}"`:''}>${d}${f?`<span class="${deux?'f2':'f1'}" aria-hidden="true">🔥</span>`:''}</i>`}
+ $('#cal').innerHTML=h;$('#mName').textContent=mname(m);$('#count').textContent='🔥 '+n+(n>1?' jours':' jour')+' avec une routine'+(shown?'':' ce mois-ci');
+ }
+$('#mPrev').onclick=()=>{shown--;cal()};$('#mNext').onclick=()=>{shown++;cal()};
+function loadPlan(n){pm=n;const p=plans[key(first(n))];sel=new Set(p?.days);const last=p||plans[key(first(n-1))];if(last){$('#t1').value=last.t1;pauses=[].concat(last.t2)}
+ drawPauses();
+ $('#m0').setAttribute('aria-pressed',n==0);$('#m1').setAttribute('aria-pressed',n==1);drawPlan()}
+const days=()=>[...sel].filter(d=>pm||d>=now.getDate()).sort((a,b)=>a-b);
+function drawPlan(){const m=first(pm);let h=blanks(m);for(let d=1;d<=len(m);d++){const past=!pm&&d<now.getDate();h+=`<button data-d="${d}" aria-pressed="${sel.has(d)}" ${past?'disabled':''}>${d}</button>`}
+ $('#plan').innerHTML=h;$$('#plan button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;sel.has(d)?sel.delete(d):sel.add(d);b.setAttribute('aria-pressed',sel.has(d));upd()});upd()}
+const stamp=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';
+const times=()=>[{t:$('#t1').value||'07:00',title:'Routine 1 : échauffement articulaire (5 min)',nom:'échauffement'},
+ ...[...new Set(pauses.filter(Boolean))].sort().map(t=>({t,title:'Routine 2 : pause mouvement assis (5 min)',nom:'pause'}))];
+const slots=()=>days().flatMap(j=>times().map((c,n)=>{const m=first(pm),[h,mi]=c.t.split(':').map(Number),d=new Date(m.getFullYear(),m.getMonth(),j,h,mi);
+ return{j,n,nom:c.nom+' '+c.t,s:stamp(d),e:stamp(new Date(+d+3e5)),title:c.title,url:location.href.split('#')[0]}}));
+function upd(){const n=days().length;$('#nb').textContent=n?n+(n>1?' jours sélectionnés':' jour sélectionné'):'Touchez les jours où vous travaillez.';
+ $('#one').innerHTML=slots().map(v=>`<a class="btn g" style="margin-top:8px" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(v.title)}&dates=${v.s}/${v.e}&details=${encodeURIComponent('Ouvrir l\'appli : '+v.url)}">Le ${v.j} · ${v.nom}</a>`).join('');
+ $$('#one a').forEach(a=>a.onclick=()=>{save();a.textContent='✓ '+a.textContent.replace('✓ ','')})}
+function save(){if(!days().length){$('#pmsg').textContent='Choisissez d\'abord au moins un jour de travail.';return false}
+ plans[key(first(pm))]={days:[...sel],t1:$('#t1').value,t2:pauses.filter(Boolean)};try{localStorage.setItem('esg-plan',JSON.stringify(plans))}catch(e){}stats();return true}
+$('#t1').oninput=upd;$('#addp').onclick=()=>{const h=Number((pauses.at(-1)||'10:00').slice(0,2));pauses.push(String((h+1)%24).padStart(2,'0')+':00');drawPauses();upd()};
+$('#ics').onclick=()=>{if(!save())return;const stampZ=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Prevention TMS//FR',...slots().flatMap(v=>['BEGIN:VEVENT','UID:esg-'+v.s+'-'+v.n+'@travail-esg','DTSTAMP:'+stampZ,'DTSTART:'+v.s,'DTEND:'+v.e,'SUMMARY:'+v.title,'DESCRIPTION:Ouvrir l\'appli : '+v.url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+v.title,'END:VALARM','END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='mes-routines.ics';a.click()};
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);$('#andro').hidden=isIOS;
+$('#m0').textContent=mname(first(0));$('#m1').textContent=mname(first(1));$('#m0').onclick=()=>loadPlan(0);$('#m1').onclick=()=>loadPlan(1);
+$$('[data-goplan]').forEach(b=>b.onclick=()=>go('rappels'));
+/* rappel de fin de mois : les 7 derniers jours, une fois par jour tant que le mois suivant n'est pas planifié */
+function finDeMois(){if(len(now)-now.getDate()>6||plans[key(first(1))])return;
+ try{if(localStorage.getItem('esg-rappel')===day(now))return;localStorage.setItem('esg-rappel',day(now))}catch(e){}
+ $('#ftitle').textContent='Préparez '+mname(first(1));$('#fin').hidden=false;$('#fok').focus()}
+$('#fok').onclick=()=>{$('#fin').hidden=true;go('rappels');loadPlan(1)};
+$('#fno').onclick=()=>{$('#fin').hidden=true};
+loadPlan(0);stats();finDeMois();
+tab('e');
+if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});
+</script>
+</body>
+</html>

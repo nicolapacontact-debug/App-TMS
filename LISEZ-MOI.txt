@@ -1,0 +1,19 @@
+METTRE L'APPLI EN LIGNE AVEC GITHUB PAGES
+
+1. Décompressez le fichier zip sur votre ordinateur.
+2. Sur github.com : bouton « + » > New repository. Nom : travail-esg. Cochez « Public » puis Create repository.
+3. Cliquez sur « uploading an existing file » et glissez TOUT LE CONTENU du dossier
+   travail-esg (index.html, sw.js, manifest.webmanifest, les dossiers app et icons).
+   Glissez le contenu, pas le dossier lui-même. Puis « Commit changes ».
+4. Settings > Pages > Source : « Deploy from a branch » ; Branch : main, dossier / (root) > Save.
+5. Attendez 1 à 2 minutes. L'adresse s'affiche en haut de la page :
+   https://VOTRE-PSEUDO.github.io/travail-esg/
+   C'est cette adresse (page d'installation) que vous donnez aux agents.
+
+AJOUTER LES VIDÉOS
+Dans app/index.html, cherchez « const VIDEOS » et collez les liens YouTube :
+   const VIDEOS={e:'https://youtu.be/...',p:'https://youtu.be/...'};
+e = échauffement, p = pause assise. Vidéos en « Non répertoriée » (pas « Privée »).
+
+APRÈS CHAQUE MODIFICATION
+Dans sw.js, changez 'esg-v1' en 'esg-v2' (puis v3...), et envoyez les fichiers modifiés.
