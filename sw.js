@@ -1,5 +1,5 @@
 // Changez le numéro à chaque mise à jour de l'appli
-const V='esg-v30';
+const V='esg-v37';
 const F=["./", "index.html", "manifest.webmanifest", "app/", "app/index.html", "app/img/bassin.webp", "app/img/catcow.webp", "app/img/coach.png", "app/img/coudes.webp", "app/img/couverture.jpg", "app/img/doigts.webp", "app/img/dos.webp", "app/img/emeis.png", "app/img/enroul-epaules.webp", "app/img/egouttage.webp", "app/img/epaules.webp", "app/img/etir-poignet.webp", "app/img/fessier.webp", "app/img/flexion.webp", "app/img/lnh.png", "app/img/logo.png", "icons/maskable-512.png", "app/img/poignets.webp", "app/img/secoue.webp", "app/img/squat.webp", "app/img/stepper.webp", "app/img/thoracique.webp", "app/img/tip-dos.png", "app/img/tip-mains.png", "app/img/trapezes.webp", "app/img/twist.webp", "app/img/wy.webp", "icons/apple-touch-icon.png", "icons/favicon.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('esg-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

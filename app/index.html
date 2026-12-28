@@ -8,8 +8,9 @@
 <meta name="claude:search" content="Application de routines de mouvement pour les personnes qui travaillent debout ou piétinent : échauffement avant le poste et pause assise de 5 minutes, avec mode guidé chronométré, exercices illustrés, rappels agenda et conseils contre les troubles musculosquelettiques.">
 <meta name="theme-color" content="#f8f7fb">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<link rel="icon" href="../icons/favicon.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="64x64" href="../icons/favicon.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=3">
 <style>
 :root{--v:#8c52ff;--vd:#6a2fe0;--k:#111;--bg:#f0eff2;--c:#fff;--t:#1b1a20;--m:#605d6b;--s:#ece5ff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -100,9 +101,14 @@ h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
 .why summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}.why summary::after{content:"+";color:var(--vd);font-weight:400;font-size:20px;line-height:1}.why[open] summary::after{content:"−"}.why[open] summary{margin-bottom:10px}
 /* illustrations détourées : les intervalles laissent voir le fond de l'appli */
 .ex.card{background:var(--bg)}
+/* écran d'ouverture : grand logo fondu dans le fond, sans cadre */
+#splash{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:splash .45s ease 1.3s forwards}
+#splash img{width:min(68vw,340px);height:auto}
+@keyframes splash{to{opacity:0;visibility:hidden}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="img/logo.png" alt="" width="720" height="720"></div>
 <main>
 <section class="page on" id="home">
   <header><div style="display:flex;align-items:center;gap:8px;min-width:0"><img src="img/logo.png" alt="" style="width:40px;flex:none"><div><h1><b>App</b>Prévention TMS</h1><p id="today"></p></div></div><div style="display:flex;align-items:center;gap:8px"><img src="img/lnh.png" alt="Clinique La Nouvelle Héloïse"><button id="gear" aria-label="Paramètres" style="border:0;background:var(--c);border-radius:12px;width:44px;height:44px;font-size:22px;cursor:pointer">⚙️</button></div></header>
@@ -142,17 +148,21 @@ h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
 </section>
 
 <section class="page" id="rappels">
-  <h2>Mon mois</h2>
-  <div class="tabs"><button id="m0" aria-pressed="true"></button><button id="m1" aria-pressed="false"></button></div>
+  <h2>Ma semaine</h2>
+  <div class="tabs"><button id="m0" aria-pressed="true">Cette semaine</button><button id="m1" aria-pressed="false">Semaine prochaine</button></div>
+  <p class="muted" id="wname" style="text-align:center;margin-bottom:10px"></p>
   <div class="card"><div class="bar">1. Mes jours de travail</div><div class="cal" id="plan"></div><p class="muted" id="nb" style="margin-top:8px"></p></div>
-  <div class="card"><div class="bar">2. Mes créneaux</div>
-    <label for="t1">Routine 1 · Échauffement (avant le poste)</label><input type="time" id="t1" value="07:00">
-    <label>Routine 2 · Pauses mouvement assis</label><div id="pauses"></div><button class="btn g" id="addp" style="margin-top:8px">+ Ajouter une pause</button></div>
-  <div class="card"><div class="bar">3. Ajouter à mon agenda</div>
-    <button class="btn" id="ics">📅 Ajouter toutes mes dates</button>
+  <div class="card"><div class="bar">2. Mes horaires</div>
+    <label for="t1">Échauffement (avant le poste)</label><input type="time" id="t1" value="07:00">
+    <label>Pause mouvement assis</label><div id="pauses"></div><button class="btn g" id="addp" style="margin-top:8px">+ Ajouter une pause</button></div>
+  <button class="btn" id="valider">✓ Valider ma semaine</button>
+  <p class="muted" id="pmsg" aria-live="polite" style="text-align:center;margin:8px 0"></p>
+  <div class="card" id="agenda" hidden><div class="bar">3. Ajouter à mon agenda</div>
+    <button class="btn" id="icsE">🤸 Ajouter l'échauffement</button>
+    <button class="btn" id="icsP" style="margin-top:8px">🪑 Ajouter la pause</button>
     <div id="andro"><p class="muted" style="margin-top:8px">Un fichier se télécharge : touchez « Ouvrir », choisissez votre agenda, puis « Tout ajouter ».</p>
       <details style="margin-top:10px"><summary><b>Ça ne s'ouvre pas ? Ajouter date par date</b></summary><p class="muted">Touchez chaque bouton puis « Enregistrer » dans Google Agenda.</p><div id="one"></div></details></div>
-    <p class="muted" id="pmsg" aria-live="polite" style="margin-top:10px">Si vous changez vos jours, supprimez d'abord les anciens rappels dans votre agenda pour éviter les doublons.</p>
+    <p class="muted" style="margin-top:10px">Si vous changez vos horaires, supprimez d'abord les anciens rappels dans votre agenda pour éviter les doublons.</p>
   </div>
 </section>
 
@@ -173,7 +183,7 @@ h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
     <p class="muted">Si une douleur est forte ou persiste, demandez l'avis d'un médecin.</p></div>
   <div class="card" style="text-align:center"><img class="coach" src="img/coach.png" alt="Héry Nicolas">
     <h3>Héry Nicolas</h3><p class="muted">Éducateur APA</p><p>Pour faire un retour sur l'utilisation de l'application, contactez-moi.</p>
-    <p><a class="btn" href="mailto:apa.nouvelleheloise@emeis.com">✉️ Écrire un e-mail</a><a class="btn g" href="tel:0139360100">📞 01 39 36 01 00</a></p>
+    <p><a class="btn" href="mailto:apa.nouvelleheloise@emeis.com">✉️ Écrire un e-mail</a></p>
     <p class="muted">apa.nouvelleheloise@emeis.com<br>10 rue de l'Ermitage, 95160 Montmorency</p>
     <img src="img/emeis.png" alt="emeis" style="width:90px;margin-top:10px">
   </div>
@@ -184,7 +194,7 @@ h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
 <nav aria-label="Menu">
   <button class="on" data-go="home"><span>🏠</span>Accueil</button>
   <button data-go="exos"><span>🤸</span>Exercices</button>
-  <button data-go="rappels"><span>🗓️</span>Mon mois</button>
+  <button data-go="rappels"><span>🗓️</span>Ma semaine</button>
   <button data-go="plus"><span>💡</span>Conseils</button>
 </nav>
 
@@ -211,14 +221,14 @@ h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   <button class="btn" id="cok" style="margin-top:14px">J'ai compris, commencer</button><button class="btn g" id="cno">Retour</button></div></div>
 <div id="fin" hidden role="alertdialog" aria-modal="true" aria-labelledby="ftitle" style="position:fixed;inset:0;z-index:20;background:#0009;padding:20px;align-content:center;text-align:center">
   <div class="card" style="max-width:360px;margin:0 auto"><div style="font-size:56px">🗓️</div><h2 id="ftitle"></h2>
-  <p>La fin du mois approche : planifiez dès maintenant vos prochaines séances.</p>
-  <button class="btn" id="fok" style="margin-top:14px">Planifier mes séances</button><button class="btn g" id="fno">Plus tard</button></div></div>
+  <p id="ftext"></p>
+  <button class="btn" id="fok" style="margin-top:14px">Remplir ma semaine</button><button class="btn g" id="fno">Plus tard</button></div></div>
 <div id="bravo" hidden role="alertdialog" aria-modal="true" aria-labelledby="btitle" style="position:fixed;inset:0;z-index:20;background:#0009;padding:20px;align-content:center;text-align:center">
   <div class="card" style="max-width:360px;margin:0 auto"><div style="font-size:72px">🔥🏆</div><h2 id="btitle"></h2><p id="bmsg"></p><button class="btn" id="bok" style="margin-top:14px">Merci !</button></div></div>
 
 <script>
 // Liens YouTube des vidéos (à remplir), ex. 'https://youtu.be/XXXXXXXXXXX'
-const VIDEOS={e:'',p:'https://youtu.be/trcO82Lgm1U'};
+const VIDEOS={e:'https://youtu.be/cmK46OEgQjE',p:'https://youtu.be/-P6y5SQ9jYg'};
 const R={
 e:{name:'Échauffement',base:37.5,intro:'<p>Avant de prendre votre poste, bougez pour préparer votre corps à l\'effort.</p><ul><li><b>Débloquer</b> : lubrifie les articulations et élimine les raideurs.</li><li><b>Activer</b> : réveille les muscles du corps pour répartir l\'effort.</li><li><b>Protéger</b> : prépare le cou, le dos et les poignets à l\'action.</li></ul>',ex:[
 ['stepper','Stepper','Montez alternativement sur la pointe d\'un pied tout en gardant l\'autre au sol. Le mouvement doit être fluide et contrôlé.'],
@@ -310,7 +320,7 @@ const BRAVOS=['Belle régularité, votre corps vous remercie.','Le mouvement dev
 function bravo(n){const m=BRAVOS[Math.min(n/3,3)-1],t=n+' jours de travail d\'affilée\u00a0!';$('#btitle').textContent=t;$('#bmsg').textContent=m;$('#bravo').hidden=false;$('#bok').focus();say('Bravo ! '+t+' '+m)}
 function finish(){stop();const avant=serie();log.push({d:day(new Date()),r:k});log=log.slice(-5000);try{localStorage.setItem('esg-log',JSON.stringify(log))}catch(e){}stats();
  const n=serie();$('#run').hidden=true;$('#done').hidden=false;$('#dmsg').textContent=k=='e'?'Votre corps est prêt pour la journée.':'Tensions relâchées. Prochaine pause dans une heure si possible.';
- if(n>avant&&n%3==0)bravo(n)}
+ if(n>avant&&n%3==0)bravo(n);if(k=='p')dernierePause()}
 /* consignes de sécurité : affichées avant la toute première séance */
 let attendue;
 function demarrer(n){let vu=false;try{vu=localStorage.getItem('esg-consigne2')==='1'}catch(e){}
@@ -358,54 +368,81 @@ $('#today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',da
 /* série : jours de travail d'affilée avec une routine. Un jour de repos (non choisi dans le planning) ne la coupe pas ;
    sans planning, chaque jour compte comme un jour de travail. Aujourd'hui ne la coupe pas tant qu'il n'est pas fini. */
 function serie(){const done=new Set(log.map(x=>x.d)),d=new Date();d.setHours(12,0,0,0);let n=0;
- for(let i=0;i<400;i++,d.setDate(d.getDate()-1)){const pl=plans[d.getFullYear()+'-'+(d.getMonth()+1)]?.days,
-  repos=pl?.length&&d.getDate()>Math.min(...pl)&&!pl.includes(d.getDate());
-  if(repos)continue;if(done.has(day(d)))n++;else if(i)break}
+ for(let i=0;i<400;i++,d.setDate(d.getDate()-1)){if(done.has(day(d)))n++;else if(i&&prevu(d)!==false)break}
  return n}
-let plans={};try{plans=JSON.parse(localStorage.getItem('esg-plan'))||{}}catch(e){}
+let plans={},semaines={};try{plans=JSON.parse(localStorage.getItem('esg-plan'))||{}}catch(e){}
+try{semaines=JSON.parse(localStorage.getItem('esg-semaines'))||{}}catch(e){}
 const now=new Date(),first=n=>new Date(now.getFullYear(),now.getMonth()+n,1),key=m=>m.getFullYear()+'-'+(m.getMonth()+1),
  mname=m=>m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),len=m=>new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),
  blanks=m=>['L','M','M','J','V','S','D'].map(j=>'<small>'+j+'</small>').join('')+'<span></span>'.repeat((m.getDay()+6)%7);
+/* lundi de la semaine d'une date ; les dates d'une semaine n (0 = en cours) */
+const lundi=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);x.setDate(x.getDate()-(x.getDay()+6)%7);return x},
+ semaine=n=>Array.from({length:7},(_,j)=>{const x=lundi(new Date());x.setDate(x.getDate()+7*n+j);return x}),
+ fiche=n=>semaines[day(semaine(n)[0])];
+/* true : jour de travail prévu ; false : repos ; null : rien de planifié (les anciens plannings au mois restent lus) */
+function prevu(d){const w=semaines[day(lundi(d))];if(w)return w.days.includes(day(d));
+ const m=plans[key(d)]?.days;return m?.length&&d.getDate()>Math.min(...m)?m.includes(d.getDate()):null}
 let shown=0,pm=0,sel=new Set(),pauses=['11:00'];
 function drawPauses(){$('#pauses').innerHTML=pauses.map((t,i)=>`<div class="row" style="margin-top:6px"><input type="time" value="${t}" aria-label="Heure de la pause ${i+1}">${pauses.length>1?`<button class="btn g" style="width:52px;margin:0" aria-label="Supprimer la pause ${i+1}">✕</button>`:''}</div>`).join('');
- $$('#pauses input').forEach((e,i)=>e.oninput=()=>{pauses[i]=e.value;upd()});
- $$('#pauses button').forEach((e,i)=>e.onclick=()=>{pauses.splice(i,1);drawPauses();upd()});$('#addp').hidden=pauses.length>=8}
-function cal(){const m=first(shown),pl=plans[key(m)]?.days||[],done=new Set(log.map(x=>x.d));let h=blanks(m),n=0;
+ $$('#pauses input').forEach((e,i)=>e.oninput=()=>{pauses[i]=e.value;change()});
+ $$('#pauses button').forEach((e,i)=>e.onclick=()=>{pauses.splice(i,1);drawPauses();change()});$('#addp').hidden=pauses.length>=8}
+function cal(){const m=first(shown),done=new Set(log.map(x=>x.d));let h=blanks(m),n=0;
  for(let d=1;d<=len(m);d++){const k=key(m)+'-'+d,f=done.has(k),deux=f&&['e','p'].every(r=>log.some(x=>x.d==k&&x.r==r));if(f)n++;
-  h+=`<i class="${f?'fire':pl.includes(d)?'planned':''}${k==day(now)?' today':''}" ${f?`aria-label="${d} : ${deux?'les 2 routines faites':'1 routine faite'}"`:''}>${d}${f?`<span class="${deux?'f2':'f1'}" aria-hidden="true">🔥</span>`:''}</i>`}
+  h+=`<i class="${f?'fire':prevu(new Date(m.getFullYear(),m.getMonth(),d,12))?'planned':''}${k==day(now)?' today':''}" ${f?`aria-label="${d} : ${deux?'les 2 routines faites':'1 routine faite'}"`:''}>${d}${f?`<span class="${deux?'f2':'f1'}" aria-hidden="true">🔥</span>`:''}</i>`}
  $('#cal').innerHTML=h;$('#mName').textContent=mname(m);$('#count').textContent='🔥 '+n+(n>1?' jours':' jour')+' avec une routine'+(shown?'':' ce mois-ci');
  }
 $('#mPrev').onclick=()=>{shown--;cal()};$('#mNext').onclick=()=>{shown++;cal()};
-function loadPlan(n){pm=n;const p=plans[key(first(n))];sel=new Set(p?.days);const last=p||plans[key(first(n-1))];if(last){$('#t1').value=last.t1;pauses=[].concat(last.t2)}
- drawPauses();
- $('#m0').setAttribute('aria-pressed',n==0);$('#m1').setAttribute('aria-pressed',n==1);drawPlan()}
-const days=()=>[...sel].filter(d=>pm||d>=now.getDate()).sort((a,b)=>a-b);
-function drawPlan(){const m=first(pm);let h=blanks(m);for(let d=1;d<=len(m);d++){const past=!pm&&d<now.getDate();h+=`<button data-d="${d}" aria-pressed="${sel.has(d)}" ${past?'disabled':''}>${d}</button>`}
- $('#plan').innerHTML=h;$$('#plan button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;sel.has(d)?sel.delete(d):sel.add(d);b.setAttribute('aria-pressed',sel.has(d));upd()});upd()}
+function loadPlan(n){pm=n;const w=fiche(n),dates=semaine(n);sel=new Set(w?.days);
+ const avant=w||semaines[Object.keys(semaines).sort((a,b)=>date(a)-date(b)).pop()]||Object.values(plans).pop();
+ if(avant){$('#t1').value=avant.t1;pauses=[].concat(avant.t2)}if(!pauses.length)pauses=['11:00'];
+ const court=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});$('#wname').textContent='Du lundi '+court(dates[0])+' au dimanche '+court(dates[6]);
+ drawPauses();$('#m0').setAttribute('aria-pressed',n==0);$('#m1').setAttribute('aria-pressed',n==1);$('#pmsg').textContent='';drawPlan();etat(!!w)}
+const date=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+function drawPlan(){$('#plan').innerHTML=['L','M','M','J','V','S','D'].map(j=>'<small>'+j+'</small>').join('')+semaine(pm).map(d=>`<button data-k="${day(d)}" aria-pressed="${sel.has(day(d))}">${d.getDate()}</button>`).join('');
+ $$('#plan button').forEach(b=>b.onclick=()=>{const x=b.dataset.k;sel.has(x)?sel.delete(x):sel.add(x);b.setAttribute('aria-pressed',sel.has(x));change()});compte()}
+function compte(){const n=sel.size;$('#nb').textContent=n?n+(n>1?' jours sélectionnés':' jour sélectionné'):'Touchez les jours où vous travaillez.'}
+/* semaine validée ou à (re)valider : les boutons d'agenda n'apparaissent qu'après validation */
+function etat(ok){$('#agenda').hidden=!ok;$('#valider').textContent=ok?'✓ Semaine validée':'✓ Valider ma semaine';$('#valider').disabled=ok;if(ok)liens()}
+function change(){compte();$('#pmsg').textContent='';etat(false)}
+$('#valider').onclick=()=>{if(!sel.size){$('#pmsg').textContent='Choisissez d\'abord au moins un jour de travail.';return}
+ semaines[day(semaine(pm)[0])]={days:[...sel],t1:$('#t1').value||'07:00',t2:[...new Set(pauses.filter(Boolean))].sort()};
+ try{localStorage.setItem('esg-semaines',JSON.stringify(semaines))}catch(e){}stats();etat(true);$('#pmsg').textContent='Semaine validée. Ajoutez maintenant vos rappels à votre agenda.'};
 const stamp=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';
-const times=()=>[{t:$('#t1').value||'07:00',title:'Routine 1 : échauffement articulaire (5 min)',nom:'échauffement'},
- ...[...new Set(pauses.filter(Boolean))].sort().map(t=>({t,title:'Routine 2 : pause mouvement assis (5 min)',nom:'pause'}))];
-const slots=()=>days().flatMap(j=>times().map((c,n)=>{const m=first(pm),[h,mi]=c.t.split(':').map(Number),d=new Date(m.getFullYear(),m.getMonth(),j,h,mi);
- return{j,n,nom:c.nom+' '+c.t,s:stamp(d),e:stamp(new Date(+d+3e5)),title:c.title,url:location.href.split('#')[0]}}));
-function upd(){const n=days().length;$('#nb').textContent=n?n+(n>1?' jours sélectionnés':' jour sélectionné'):'Touchez les jours où vous travaillez.';
- $('#one').innerHTML=slots().map(v=>`<a class="btn g" style="margin-top:8px" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(v.title)}&dates=${v.s}/${v.e}&details=${encodeURIComponent('Ouvrir l\'appli : '+v.url)}">Le ${v.j} · ${v.nom}</a>`).join('');
- $$('#one a').forEach(a=>a.onclick=()=>{save();a.textContent='✓ '+a.textContent.replace('✓ ','')})}
-function save(){if(!days().length){$('#pmsg').textContent='Choisissez d\'abord au moins un jour de travail.';return false}
- plans[key(first(pm))]={days:[...sel],t1:$('#t1').value,t2:pauses.filter(Boolean)};try{localStorage.setItem('esg-plan',JSON.stringify(plans))}catch(e){}stats();return true}
-$('#t1').oninput=upd;$('#addp').onclick=()=>{const h=Number((pauses.at(-1)||'10:00').slice(0,2));pauses.push(String((h+1)%24).padStart(2,'0')+':00');drawPauses();upd()};
-$('#ics').onclick=()=>{if(!save())return;const stampZ=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
- const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Prevention TMS//FR',...slots().flatMap(v=>['BEGIN:VEVENT','UID:esg-'+v.s+'-'+v.n+'@travail-esg','DTSTAMP:'+stampZ,'DTSTART:'+v.s,'DTEND:'+v.e,'SUMMARY:'+v.title,'DESCRIPTION:Ouvrir l\'appli : '+v.url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+v.title,'END:VALARM','END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='mes-routines.ics';a.click()};
+/* rappels d'un type ('e' ou 'p') pour les jours validés, à partir d'aujourd'hui */
+function slots(r){const w=fiche(pm),auj=new Date();auj.setHours(0,0,0,0);if(!w)return[];
+ return w.days.map(date).filter(d=>d>=auj).sort((a,b)=>a-b).flatMap(j=>(r=='e'?[w.t1]:w.t2).map(t=>{const[h,mi]=t.split(':').map(Number),d=new Date(j.getFullYear(),j.getMonth(),j.getDate(),h,mi);
+  return{r,j:j.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'}),nom:(r=='e'?'échauffement ':'pause ')+t,s:stamp(d),e:stamp(new Date(+d+3e5)),
+   title:r=='e'?'Échauffement articulaire (5 min)':'Pause mouvement assis (5 min)',url:location.href.split('#')[0]}}))}
+function liens(){$('#one').innerHTML=[...slots('e'),...slots('p')].map(v=>`<a class="btn g" style="margin-top:8px" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(v.title)}&dates=${v.s}/${v.e}&details=${encodeURIComponent('Ouvrir l\'appli : '+v.url)}">${v.j} · ${v.nom}</a>`).join('');
+ $$('#one a').forEach(a=>a.onclick=()=>{a.textContent='✓ '+a.textContent.replace('✓ ','')})}
+function agenda(r){const v=slots(r);if(!v.length){$('#pmsg').textContent='Aucun jour à venir dans cette semaine : passez à la semaine prochaine.';return}
+ const stampZ=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+ const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Prevention TMS//FR',...v.flatMap(v=>['BEGIN:VEVENT','UID:esg-'+r+'-'+v.s+'@travail-esg','DTSTAMP:'+stampZ,'DTSTART:'+v.s,'DTEND:'+v.e,'SUMMARY:'+v.title,'DESCRIPTION:Ouvrir l\'appli : '+v.url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+v.title,'END:VALARM','END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download=r=='e'?'echauffement.ics':'pause.ics';a.click()}
+/* changer l'heure de l'échauffement ou ajouter une pause : la semaine est à valider de nouveau */
+$('#t1').oninput=change;$('#addp').onclick=()=>{const h=Number((pauses.at(-1)||'10:00').slice(0,2));pauses.push(String((h+1)%24).padStart(2,'0')+':00');drawPauses();change()};
+$('#icsE').onclick=()=>agenda('e');$('#icsP').onclick=()=>agenda('p');
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);$('#andro').hidden=isIOS;
-$('#m0').textContent=mname(first(0));$('#m1').textContent=mname(first(1));$('#m0').onclick=()=>loadPlan(0);$('#m1').onclick=()=>loadPlan(1);
+$('#m0').onclick=()=>loadPlan(0);$('#m1').onclick=()=>loadPlan(1);
 $$('[data-goplan]').forEach(b=>b.onclick=()=>go('rappels'));
-/* rappel de fin de mois : les 7 derniers jours, une fois par jour tant que le mois suivant n'est pas planifié */
-function finDeMois(){if(len(now)-now.getDate()>6||plans[key(first(1))])return;
- try{if(localStorage.getItem('esg-rappel')===day(now))return;localStorage.setItem('esg-rappel',day(now))}catch(e){}
- $('#ftitle').textContent='Préparez '+mname(first(1));$('#fin').hidden=false;$('#fok').focus()}
-$('#fok').onclick=()=>{$('#fin').hidden=true;go('rappels');loadPlan(1)};
+/* rappels pour remplir la semaine */
+let aRemplir=1;
+function rappel(n){aRemplir=n;$('#ftitle').textContent=n?'Préparez la semaine prochaine':'Remplissez votre semaine';
+ $('#ftext').textContent=(n?'Dernière ligne droite ! ':'')+'Validez vos jours de travail et vos horaires, puis ajoutez les rappels à votre agenda.';$('#fin').hidden=false;$('#fok').focus()}
+const fini=()=>{const w=fiche(0),auj=new Date();auj.setHours(12,0,0,0);if(!w)return[0,6].includes(auj.getDay());
+ return w.days.every(k=>date(k)<=auj)};
+/* après la dernière pause prévue de la semaine */
+function dernierePause(){if(fiche(1))return;const w=fiche(0),auj=day(new Date());
+ if(!w){if([0,5,6].includes(new Date().getDay()))rappel(1);return}
+ if(!fini())return;if(w.days.includes(auj)&&log.filter(x=>x.d==auj&&x.r=='p').length<w.t2.length)return;rappel(1)}
+/* à l'ouverture, une fois par jour : filet de sécurité si la pause n'a pas été faite */
+function aLOuverture(){const w=fiche(0),auj=new Date(),we=[0,6].includes(auj.getDay()),deja=Object.keys(semaines).length||Object.keys(plans).length;
+ const passe=w&&w.days.every(k=>date(k)<new Date(auj.getFullYear(),auj.getMonth(),auj.getDate()));
+ const n=!fiche(1)&&(we&&deja||passe)?1:!w&&!we&&deja?0:null;if(n===null)return;
+ try{if(localStorage.getItem('esg-rappel')===day(auj))return;localStorage.setItem('esg-rappel',day(auj))}catch(e){}rappel(n)}
+$('#fok').onclick=()=>{$('#fin').hidden=true;saveBen();stop();$('#play').classList.remove('on');go('rappels');loadPlan(aRemplir)};
 $('#fno').onclick=()=>{$('#fin').hidden=true};
-loadPlan(0);stats();finDeMois();
+loadPlan([0,6].includes(now.getDay())?1:0);stats();aLOuverture();
 tab('e');
 if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script>
