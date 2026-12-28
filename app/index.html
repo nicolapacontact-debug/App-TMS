@@ -105,6 +105,16 @@ h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
 #splash{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:splash .45s ease 1.3s forwards}
 #splash img{width:min(68vw,340px);height:auto}
 @keyframes splash{to{opacity:0;visibility:hidden}}
+/* fin de routine : coche qui se dessine, onde et confettis */
+.coche{display:block;width:120px;height:120px;margin:9vh auto 12px;overflow:visible;fill:none;stroke:var(--v);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;border-radius:50%;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both,onde 1.1s ease-out .6s}
+.coche circle{stroke-dasharray:327;stroke-dashoffset:327;animation:trait .6s ease-out .1s forwards}
+.coche path{stroke-dasharray:80;stroke-dashoffset:80;animation:trait .4s ease-out .55s forwards}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes trait{to{stroke-dashoffset:0}}
+@keyframes onde{from{box-shadow:0 0 0 0 #8c52ff55}to{box-shadow:0 0 0 46px #8c52ff00}}
+.confetti{position:fixed;top:-16px;z-index:25;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:chute linear forwards}
+@keyframes chute{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.coche,.coche *{animation-duration:.01s!important;animation-delay:0s!important}.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -207,7 +217,7 @@ h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
     <div class="row"><button class="btn g" id="prev">◀ Avant</button><button class="btn" id="pause">Pause</button><button class="btn g" id="next">Suivant ▶</button></div>
     <p><button class="btn g" id="quit" style="margin-top:8px">Quitter</button></p>
   </div>
-  <div id="done" hidden><div style="font-size:80px;margin-top:12vh">🎉</div><h2>Bravo, routine terminée !</h2><p id="dmsg"></p><div class="card" style="margin-top:16px;text-align:left"><h3>Quels bénéfices ressentez-vous ?</h3>
+  <div id="done" hidden><svg class="coche" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><path d="M36 62l17 17 32-36"/></svg><h2>Bravo, routine terminée !</h2><p id="dmsg"></p><div class="card" style="margin-top:16px;text-align:left"><h3>Quels bénéfices ressentez-vous ?</h3>
     <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
     <label for="note">Avec vos mots (facultatif)</label><input id="note" maxlength="200" placeholder="Ex. : mon dos est plus léger"></div><p style="margin-top:20px"><button class="btn" id="back">Retour à l'accueil</button></p></div>
 </main></div>
@@ -318,7 +328,13 @@ function stop(){hush();clearInterval(timer);try{lock&&lock.release()}catch(e){}}
 /* félicitations tous les 3 jours de travail d'affilée : 3, 6, 9… */
 const BRAVOS=['Belle régularité, votre corps vous remercie.','Le mouvement devient un réflexe. Continuez !','Superbe ! Vous prenez soin de vous dans la durée.'];
 function bravo(n){const m=BRAVOS[Math.min(n/3,3)-1],t=n+' jours de travail d\'affilée\u00a0!';$('#btitle').textContent=t;$('#bmsg').textContent=m;$('#bravo').hidden=false;$('#bok').focus();say('Bravo ! '+t+' '+m)}
-function finish(){stop();const avant=serie();log.push({d:day(new Date()),r:k});log=log.slice(-5000);try{localStorage.setItem('esg-log',JSON.stringify(log))}catch(e){}stats();
+/* petit air de victoire (coupé avec le bouton son) et pluie de confettis */
+function fanfare(){if(!son)return;try{[[523,0,.18],[659,.13,.18],[784,.26,.18],[1047,.42,.9],[784,.42,.9],[659,.42,.9]].forEach(([f,d,l])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.25+d;
+ o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+l)})}catch(e){}}
+function confettis(){const c=['#8c52ff','#c3a4ff','#ff9f43','#ffd166','#2ec4a6'];for(let n=0;n<70;n++){const e=document.createElement('i');e.className='confetti';
+ e.style.cssText=`left:${Math.random()*100}%;background:${c[n%c.length]};animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.6}s;--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg`;
+ document.body.append(e);e.addEventListener('animationend',()=>e.remove())}}
+function finish(){stop();fanfare();confettis();const avant=serie();log.push({d:day(new Date()),r:k});log=log.slice(-5000);try{localStorage.setItem('esg-log',JSON.stringify(log))}catch(e){}stats();
  const n=serie();$('#run').hidden=true;$('#done').hidden=false;$('#dmsg').textContent=k=='e'?'Votre corps est prêt pour la journée.':'Tensions relâchées. Prochaine pause dans une heure si possible.';
  if(n>avant&&n%3==0)bravo(n);if(k=='p')dernierePause()}
 /* consignes de sécurité : affichées avant la toute première séance */
