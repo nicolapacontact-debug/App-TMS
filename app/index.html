@@ -152,6 +152,11 @@ button:active:not(:disabled),.btn:active,.go:active{transform:scale(.95)}
 #guide .bas{width:100%;max-width:380px}
 #reprise:not([hidden]){display:grid}
 nav button span svg{display:block;margin:0 auto 2px}#gear{display:grid;place-items:center;color:var(--vd)}
+/* avertissement santé au premier lancement */
+#sante{position:fixed;inset:0;z-index:38;background:var(--bg);overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}#sante[hidden]{display:none}
+#sante>div{max-width:420px;margin:0 auto}#sante p{margin:0 0 12px}
+#sante label{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--t);margin:6px 0 14px}#sante input{width:22px;height:22px;flex:none;accent-color:var(--v)}#sante label[hidden]{display:none}
+#sante .btn:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
@@ -183,6 +188,7 @@ nav button span svg{display:block;margin:0 auto 2px}#gear{display:grid;place-ite
     <p class="muted" id="vnone">La voix utilisée est celle de votre téléphone.</p>
     <button class="btn" id="vtest" style="margin-top:10px">▶ Écouter la voix</button>
     <p class="muted" id="vmsg" aria-live="polite" style="margin-top:8px"></p></div>
+  <button class="btn g" id="relire" style="margin-bottom:8px">Relire l'avertissement santé</button>
   <button class="btn g" id="revoir" style="margin-bottom:8px">Revoir le guide de l'application</button>
   <button class="btn g" id="pback">Retour à l'accueil</button>
 </section>
@@ -270,6 +276,13 @@ nav button span svg{display:block;margin:0 auto 2px}#gear{display:grid;place-ite
 <div id="reprise" hidden role="alertdialog" aria-modal="true" aria-labelledby="rtitle" style="position:fixed;inset:0;z-index:20;background:#0009;padding:20px;align-content:center;text-align:center">
   <div class="card" style="max-width:360px;margin:0 auto"><div style="font-size:52px">⏯️</div><h2 id="rtitle">Reprendre la routine ?</h2><p id="rtext"></p>
   <button class="btn" id="rok" style="margin-top:14px">Reprendre où j'en étais</button><button class="btn g" id="rzero">Recommencer depuis le début</button><button class="btn g" id="rnon">Annuler</button></div></div>
+<div id="sante" hidden role="dialog" aria-modal="true" aria-labelledby="stitre"><div>
+  <div style="font-size:52px;text-align:center">🩺</div><h2 id="stitre" style="text-align:center">Votre santé avant tout</h2>
+  <div class="card"><p>Cette application propose des mouvements de prévention et de bien-être. Elle <b>ne remplace pas un avis médical</b>, un diagnostic ou un traitement.</p>
+  <p><b>Demandez l'avis de votre médecin avant de commencer</b> si vous avez un problème de santé (cœur, tension, articulations, dos…), une blessure ou une opération récente, si vous êtes enceinte, ou en cas de doute.</p>
+  <p style="margin:0"><b>Arrêtez immédiatement</b> en cas de douleur, de vertige, de malaise, d'essoufflement anormal ou de douleur dans la poitrine, et demandez un avis médical. <b>En cas d'urgence, appelez le 15 ou le 112.</b></p></div>
+  <label id="slab"><input type="checkbox" id="scase"> J'ai lu et compris ces informations.</label>
+  <button class="btn" id="sok" disabled>Continuer</button></div></div>
 <div id="guide" hidden role="dialog" aria-modal="true" aria-label="Découvrir l'application">
   <div class="vue" data-v="0"><img src="img/logo.png" alt="" style="width:120px"><h2>Bienvenue</h2><p>Deux routines de 5 minutes pour prendre soin de vous au travail.</p>
     <div class="card" style="border-left:3px solid #7c4dee"><b>🤸 Échauffement articulaire</b><small>Avant de prendre votre poste</small></div>
@@ -535,7 +548,14 @@ $('#gok').onclick=()=>{if(vue<2)return guide(vue+1);$('#guide').hidden=true;try{
 $('#revoir').onclick=()=>guide(0);
 loadPlan(0);stats();
 let dejaVu=false;try{dejaVu=localStorage.getItem('esg-guide')==='1'}catch(e){}
-if(dejaVu)finDeMois();else guide(0);
+const suiteOuverture=()=>{if(dejaVu)finDeMois();else guide(0)};
+/* avertissement santé : une fois, à cocher, avant tout le reste ; relisible dans les paramètres */
+let lu=false,relecture=false;try{lu=localStorage.getItem('esg-sante')==='1'}catch(e){}
+function sante(revoir){relecture=revoir;$('#slab').hidden=revoir;$('#scase').checked=false;$('#sok').disabled=!revoir;$('#sok').textContent=revoir?'Fermer':'Continuer';$('#sante').hidden=false;$('#sante').scrollTop=0}
+$('#scase').onchange=e=>{$('#sok').disabled=!e.target.checked};
+$('#sok').onclick=()=>{$('#sante').hidden=true;if(relecture)return;try{localStorage.setItem('esg-sante','1')}catch(e){}suiteOuverture()};
+$('#relire').onclick=()=>sante(true);
+if(lu)suiteOuverture();else sante(false);
 tab('e');
 if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('../sw.js').catch(()=>{});
 </script>
